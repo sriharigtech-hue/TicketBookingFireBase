@@ -1,17 +1,17 @@
-package com.example.ticketbookingfb;
-
-import com.example.ticketbookingfb.model.Location;
+package com.example.ticketbookingfb.activity;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.DatePicker;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import com.example.ticketbookingfb.R;
 import com.example.ticketbookingfb.databinding.ActivityMainBinding;
+import com.example.ticketbookingfb.model.Location;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -41,6 +41,20 @@ public class MainActivity extends BaseActivity {
         initPassengers();
         initClassSeat();
         initDatePickup();
+        setVariable();
+    }
+
+    private void setVariable() {
+        binding.searchBtn.setOnClickListener(view -> {
+            Intent intent = new Intent(MainActivity.this, SearchActivity.class);
+            intent.putExtra("from", ((Location) binding.fromSp.getSelectedItem()).getName());
+            intent.putExtra("to", ((Location) binding.toSp.getSelectedItem()).getName());
+            intent.putExtra("date", binding.departureDateTxt.getText().toString());
+            intent.putExtra("numPassenger", adultPassenger + childPassenger);
+            startActivity(intent);
+
+
+        });
     }
 
     private void initDatePickup() {
@@ -49,14 +63,13 @@ public class MainActivity extends BaseActivity {
         binding.departureDateTxt.setText(currentDate);
 
         Calendar calenderTomorrow = Calendar.getInstance();
-        calenderTomorrow.add(Calendar.DAY_OF_YEAR,1);
+        calenderTomorrow.add(Calendar.DAY_OF_YEAR, 1);
         String tomorrowDate = dateFormat.format(calenderTomorrow.getTime());
         binding.returnDateTxt.setText(tomorrowDate);
 
 
         binding.departureDateTxt.setOnClickListener(view -> showDatePickerDialog(binding.departureDateTxt));
         binding.returnDateTxt.setOnClickListener(view -> showDatePickerDialog(binding.returnDateTxt));
-
 
 
     }
@@ -68,45 +81,41 @@ public class MainActivity extends BaseActivity {
         list.add("Business class");
         list.add("First class");
         ArrayAdapter<String> adapter =
-                new ArrayAdapter<>(MainActivity.this, R.layout.sp_item,list);
+                new ArrayAdapter<>(MainActivity.this, R.layout.sp_item, list);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.classSp.setAdapter(adapter);
         binding.progressBarClass.setVisibility(View.GONE);
 
 
-
-
-
-
     }
 
     private void initPassengers() {
-           binding.plusAdultBtn.setOnClickListener(view -> {
+        binding.plusAdultBtn.setOnClickListener(view -> {
 
-                   adultPassenger++;
-                   binding.AdultTxt.setText(adultPassenger+" Adult");
-               });
+            adultPassenger++;
+            binding.AdultTxt.setText(adultPassenger + " Adult");
+        });
 
-           binding.minusAdultBtn.setOnClickListener(view -> {
-                   if (adultPassenger > 1) {
-                       adultPassenger--;
-                       binding.AdultTxt.setText(adultPassenger+" Adult");
+        binding.minusAdultBtn.setOnClickListener(view -> {
+            if (adultPassenger > 1) {
+                adultPassenger--;
+                binding.AdultTxt.setText(adultPassenger + " Adult");
 
-                   }
+            }
 
-           });
-           binding.plusChildBtn.setOnClickListener(view -> {
-               childPassenger++;
-               binding.ChildTxt.setText(childPassenger+" Child");
-           });
-           binding.minusChildBtn.setOnClickListener(view -> {
-                   if (childPassenger > 0) {
-                       childPassenger--;
-                       binding.ChildTxt.setText(childPassenger+" Child");
+        });
+        binding.plusChildBtn.setOnClickListener(view -> {
+            childPassenger++;
+            binding.ChildTxt.setText(childPassenger + " Child");
+        });
+        binding.minusChildBtn.setOnClickListener(view -> {
+            if (childPassenger > 0) {
+                childPassenger--;
+                binding.ChildTxt.setText(childPassenger + " Child");
 
-               }
+            }
 
-               });
+        });
 
     }
 
@@ -127,7 +136,7 @@ public class MainActivity extends BaseActivity {
                     }
 
                     ArrayAdapter<Location> adapter =
-                            new ArrayAdapter<>(MainActivity.this, R.layout.sp_item,list);
+                            new ArrayAdapter<>(MainActivity.this, R.layout.sp_item, list);
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
                     binding.fromSp.setAdapter(adapter);
@@ -147,19 +156,19 @@ public class MainActivity extends BaseActivity {
     }
 
     private void showDatePickerDialog(TextView textView) {
-       int year = calendar.get(Calendar.YEAR);
-       int month = calendar.get(Calendar.MONTH);
-       int day = calendar.get(Calendar.DAY_OF_MONTH);
-       DatePickerDialog datePickerDialog = new DatePickerDialog(this,(view,selectedYear,selectedMonth,selectedDay) ->  {
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this, (view, selectedYear, selectedMonth, selectedDay) -> {
 
-           calendar.set(selectedYear,selectedMonth,selectedDay);
-           String date = dateFormat.format(calendar.getTime());
-           textView.setText(date);
+            calendar.set(selectedYear, selectedMonth, selectedDay);
+            String date = dateFormat.format(calendar.getTime());
+            textView.setText(date);
 
-           },year,month,day);
-       datePickerDialog.show();
-
-       }
+        }, year, month, day);
+        datePickerDialog.show();
 
     }
+
+}
 

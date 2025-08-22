@@ -1,4 +1,4 @@
-package com.example.ticketbookingfb;
+package com.example.ticketbookingfb.activity;
 
 import android.os.Bundle;
 import android.view.Window;
