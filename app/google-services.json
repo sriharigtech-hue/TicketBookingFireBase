@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "878673806288",
+    "project_id": "ticketbookingfb",
+    "storage_bucket": "ticketbookingfb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878673806288:android:07d868c6c9c6297bb52fd5",
+        "android_client_info": {
+          "package_name": "com.example.ticketbookingfb"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmE52TVSgW946O4guLwIeecZr5D5_Za_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
