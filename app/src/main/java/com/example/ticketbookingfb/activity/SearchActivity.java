@@ -75,6 +75,7 @@ public class SearchActivity extends BaseActivity {
                             binding.SearchView.setLayoutManager(new LinearLayoutManager(SearchActivity.this, LinearLayoutManager.VERTICAL, false));
                             binding.SearchView.setAdapter(new FlightAdapter(list));
                         }
+
                         binding.progressBarSearch.setVisibility(View.GONE);
 
                     }
@@ -84,6 +85,7 @@ public class SearchActivity extends BaseActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+
 
             }
         });

@@ -3,14 +3,13 @@ package com.example.ticketbookingfb.adapter;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.example.ticketbookingfb.activity.SeatActivity;
+import com.example.ticketbookingfb.activity.SeatListActivity;
 import com.example.ticketbookingfb.databinding.ViewholderFlightBinding;
 import com.example.ticketbookingfb.model.Flight;
 
@@ -45,7 +44,7 @@ public class FlightAdapter extends RecyclerView.Adapter<FlightAdapter.Viewholder
         holder.binding.classTxt.setText(flight.getClassSeat());
 
         holder.itemView.setOnClickListener(view -> {
-            Intent intent=new Intent(context, SeatActivity.class);
+            Intent intent=new Intent(context, SeatListActivity.class);
             intent.putExtra("flight",flight);
             context.startActivity(intent);
         });
