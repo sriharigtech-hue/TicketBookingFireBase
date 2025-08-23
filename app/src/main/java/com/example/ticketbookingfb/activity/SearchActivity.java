@@ -1,17 +1,27 @@
 package com.example.ticketbookingfb.activity;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.example.ticketbookingfb.adapter.FlightAdapter;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.ticketbookingfb.R;
 import com.example.ticketbookingfb.databinding.ActivitySearchBinding;
+import com.example.ticketbookingfb.model.Flight;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 
@@ -26,8 +36,19 @@ public class SearchActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySearchBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
         getIntentExtra();
         initList();
+        setVariable();
+
+    }
+
+    private void setVariable() {
+        binding.backBtn.setOnClickListener(view -> {
+
+            finish();
+
+        });
     }
 
 
@@ -35,7 +56,37 @@ public class SearchActivity extends BaseActivity {
 
         FirebaseDatabase database = FirebaseDatabase.getInstance();
         DatabaseReference myRef = database.getReference("Flights");
-//        ArrayList<>
+        ArrayList<Flight> list = new ArrayList<>();
+        Query query=myRef.orderByChild("from").equalTo(from);
+        query.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    for (DataSnapshot issue : snapshot.getChildren()) {
+                        Flight flight = issue.getValue(Flight.class);
+                      if(flight.getTo().equals(to)){
+                          list.add(flight);
+                      }
+//                      if(flight.getTo().equals(to) && flight.getDate().equals(date)){
+//                          list.add(flight);
+//
+//                        }
+                        if(!list.isEmpty()){
+                            binding.SearchView.setLayoutManager(new LinearLayoutManager(SearchActivity.this, LinearLayoutManager.VERTICAL, false));
+                            binding.SearchView.setAdapter(new FlightAdapter(list));
+                        }
+                        binding.progressBarSearch.setVisibility(View.GONE);
+
+                    }
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
     }
 
     private void getIntentExtra() {
